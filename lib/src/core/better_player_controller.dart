@@ -2046,6 +2046,7 @@ class BetterPlayerController {
 
     _betterPlayerAsmsAudioTrack = audioTrack;
     videoPlayerController!.setAudioTrack(audioTrack.label, audioTrack.id);
+    _postEvent(BetterPlayerEvent(BetterPlayerEventType.changedAudioTrack));
   }
 
   ///Enable or disable audio mixing with other sound within device.

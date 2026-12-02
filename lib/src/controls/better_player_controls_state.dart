@@ -91,7 +91,7 @@ abstract class BetterPlayerControlsState<T extends StatefulWidget> extends State
           onTap: showSpeedSelection,
         ),
       if (hasAudioChoice && (includeBarActions || !configuration.showSubtitlesButton))
-        _PlayerMenuItem(icon: configuration.audioTracksIcon, title: strings.audio, onTap: showAudioSelection),
+        _PlayerMenuItem(icon: configuration.audioTracksIcon, title: strings.audio, onTap: openAudio),
       if (configuration.enableSubtitles && (includeBarActions || !configuration.showSubtitlesButton))
         _PlayerMenuItem(
           icon: configuration.subtitlesIcon,
@@ -155,6 +155,17 @@ abstract class BetterPlayerControlsState<T extends StatefulWidget> extends State
   bool get hasAudioChoice =>
       betterPlayerControlsConfiguration.enableAudioTracks &&
       (betterPlayerController?.betterPlayerAsmsAudioTracks?.length ?? 0) > 1;
+
+  /// The app's own audio chooser when it has one, the package's otherwise.
+  void openAudio() {
+    final callback = betterPlayerControlsConfiguration.onAudioTap;
+    cancelAndRestartTimer();
+    if (callback != null) {
+      callback();
+      return;
+    }
+    showAudioSelection();
+  }
 
   /// The app's own subtitle chooser when it has one, the package's otherwise.
   void openSubtitles() {

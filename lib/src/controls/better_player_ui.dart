@@ -363,6 +363,7 @@ class BetterPlayerControlButton extends StatefulWidget {
     required this.onPressed,
     this.iconColor = Colors.white,
     this.selected = false,
+    this.glass = false,
     this.backgroundColor,
     this.size = 44,
     this.iconSize = 22,
@@ -379,6 +380,9 @@ class BetterPlayerControlButton extends StatefulWidget {
 
   /// Shown as though pressed, for a state that is on (the lock).
   final bool selected;
+
+  /// Renders a translucent glass circle instead of the idle fill.
+  final bool glass;
 
   /// The fill at rest; [BetterPlayerColors.idle] unless given.
   final Color? backgroundColor;
@@ -402,7 +406,11 @@ class _BetterPlayerControlButtonState extends State<BetterPlayerControlButton> {
   Widget build(BuildContext context) {
     final enabled = widget.onPressed != null;
     final active = enabled && (_pressed || widget.selected);
-    final background = active ? BetterPlayerColors.pressed : widget.backgroundColor ?? BetterPlayerColors.idle;
+    final background = active
+        ? BetterPlayerColors.pressed
+        : widget.glass
+            ? Colors.white.withValues(alpha: 0.18)
+            : widget.backgroundColor ?? BetterPlayerColors.idle;
     final foreground = active ? Colors.black : widget.iconColor;
     final glyph = widget.glyphBuilder?.call(foreground) ?? Icon(widget.icon, size: widget.iconSize, color: foreground);
     final radius = BorderRadius.circular(widget.size / 2);
@@ -411,7 +419,11 @@ class _BetterPlayerControlButtonState extends State<BetterPlayerControlButton> {
       curve: Curves.easeOut,
       height: widget.size,
       constraints: BoxConstraints(minWidth: widget.size),
-      decoration: BoxDecoration(color: background, borderRadius: radius),
+      decoration: BoxDecoration(
+        color: background,
+        borderRadius: radius,
+        border: widget.glass && !active ? Border.all(color: Colors.white.withValues(alpha: 0.25)) : null,
+      ),
       child: Material(
         type: MaterialType.transparency,
         child: InkResponse(

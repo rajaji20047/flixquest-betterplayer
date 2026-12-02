@@ -608,7 +608,7 @@ class _BetterPlayerMaterialControlsState extends BetterPlayerControlsState<Bette
           key: const Key('better_player_audio_button'),
           icon: configuration.audioTracksIcon,
           label: strings.audio,
-          onPressed: showAudioSelection,
+          onPressed: openAudio,
         ),
       if (configuration.enableSubtitles && configuration.showSubtitlesButton)
         _BarAction(

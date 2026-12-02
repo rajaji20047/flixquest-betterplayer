@@ -17,6 +17,12 @@ enum BetterPlayerEventType {
   setSpeed,
   changedSubtitles,
   changedTrack,
+  changedAudioTrack,
+
+  /// No video track can render for this source. The public package has no
+  /// native detection for this; the value exists so app code can handle it
+  /// if a platform layer ever reports it.
+  noPlayableVideoTrack,
   changedPlayerVisibility,
   changedResolution,
   pipStart,
