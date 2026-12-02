@@ -66,8 +66,8 @@ abstract class BetterPlayerControlsState<T extends StatefulWidget> extends State
           title: strings.episodes,
           onTap: () => configuration.onEpisodeListTap!(),
         ),
-      if (includeBarActions &&
-          configuration.enableMovieRecommendations &&
+      // More like this is no longer a bar action: it lives in this panel.
+      if (configuration.enableMovieRecommendations &&
           configuration.onMovieRecommendationsTap != null)
         _PlayerMenuItem(
           icon: PhosphorIcons.squaresFour(),
@@ -106,7 +106,9 @@ abstract class BetterPlayerControlsState<T extends StatefulWidget> extends State
           value: _selectedQualityLabel(),
           onTap: _showQualitiesSelectionWidget,
         ),
-      if (configuration.enableCrop)
+      // Crop is a bar action now: it only joins this panel when the narrow
+      // layout hides the bar.
+      if (includeBarActions && configuration.enableCrop)
         _PlayerMenuItem(
           icon: configuration.cropIcon,
           title: strings.cropAndFit,

@@ -567,8 +567,8 @@ class _BetterPlayerMaterialControlsState extends BetterPlayerControlsState<Bette
     );
   }
 
-  /// Speed, lock, episodes, audio and subtitles, quality and next episode:
-  /// named when they all fit, icons alone when they don't.
+  /// Speed, lock, episodes, crop, audio and subtitles, quality and next
+  /// episode: named when they all fit, icons alone when they don't.
   Widget _actionRow() {
     final configuration = _configuration;
     final live = _live;
@@ -596,13 +596,6 @@ class _BetterPlayerMaterialControlsState extends BetterPlayerControlsState<Bette
           label: strings.episodes,
           onPressed: () => configuration.onEpisodeListTap!(),
         ),
-      if (configuration.enableMovieRecommendations && configuration.onMovieRecommendationsTap != null)
-        _BarAction(
-          key: const Key('better_player_recommendations_button'),
-          icon: PhosphorIcons.squaresFour(),
-          label: strings.moreLikeThis,
-          onPressed: () => configuration.onMovieRecommendationsTap!(),
-        ),
       if (hasAudioChoice && configuration.showSubtitlesButton)
         _BarAction(
           key: const Key('better_player_audio_button'),
@@ -623,6 +616,13 @@ class _BetterPlayerMaterialControlsState extends BetterPlayerControlsState<Bette
           icon: configuration.qualitiesIcon,
           label: strings.quality,
           onPressed: showQualitiesSelection,
+        ),
+      if (configuration.enableCrop)
+        _BarAction(
+          key: const Key('better_player_crop_button'),
+          icon: configuration.cropIcon,
+          label: _cropLabel(betterPlayerController!.getFit()),
+          onPressed: showCropSelection,
         ),
       if (configuration.onNextEpisodeTap != null)
         _BarAction(
