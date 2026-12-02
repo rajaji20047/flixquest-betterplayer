@@ -621,7 +621,7 @@ class _BetterPlayerMaterialControlsState extends BetterPlayerControlsState<Bette
         _BarAction(
           key: const Key('better_player_crop_button'),
           icon: configuration.cropIcon,
-          label: _cropLabel(betterPlayerController!.getFit()),
+          label: strings.cropAndFit,
           onPressed: showCropSelection,
         ),
       if (configuration.onNextEpisodeTap != null)
